@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mixwave | Simple Digital DJ Mixer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="branding">
+          <span class="app-title">Mixwave</span>
+          <p class="tagline">Lightweight dual‑deck DJ mixer inspired by Serato DJ Pro</p>
+        </div>
+        <div class="engine-controls">
+          <button id="engineToggle" class="primary">Enable Audio Engine</button>
+          <label class="switch">
+            <input type="checkbox" id="quantizeToggle" checked />
+            <span>Quantize jumps</span>
+          </label>
+        </div>
+        <div class="session-readouts">
+          <div>
+            <span class="label">Sample rate</span>
+            <span id="sampleRate">—</span>
+          </div>
+          <div>
+            <span class="label">Latency</span>
+            <span id="latencyEstimate">—</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="deck-grid">
+          <article class="deck" id="deckA" data-label="A">
+            <header class="deck-header">
+              <div>
+                <p class="deck-label">Deck A</p>
+                <h2 class="track-title">No track loaded</h2>
+                <p class="track-meta">
+                  <span class="time-current">0:00</span>
+                  <span>/</span>
+                  <span class="time-total">0:00</span>
+                  <span class="bpm-readout">BPM —</span>
+                </p>
+              </div>
+              <label class="file-chip">
+                <input class="track-loader" type="file" accept="audio/*" />
+                Load track
+              </label>
+            </header>
+            <canvas class="waveform" width="640" height="140"></canvas>
+            <audio preload="metadata"></audio>
+            <div class="deck-controls">
+              <div class="transport">
+                <button class="outline" data-action="play">Play / Pause</button>
+                <button class="ghost" data-action="stop">Stop</button>
+                <button class="ghost" data-action="set-cue">Set Cue</button>
+                <button class="ghost" data-action="jump-cue">Jump to Cue</button>
+                <button class="ghost" data-action="sync">Sync</button>
+              </div>
+              <div class="looping">
+                <label>
+                  Loop length (s)
+                  <input type="number" class="loop-length" min="1" max="32" step="0.5" value="4" />
+                </label>
+                <button class="outline" data-action="loop-toggle">Loop</button>
+                <button class="ghost" data-action="loop-exit">Exit Loop</button>
+              </div>
+              <div class="sliders">
+                <label>
+                  Pitch ±8%
+                  <input type="range" class="pitch" min="-8" max="8" step="0.1" value="0" />
+                </label>
+                <button class="ghost" data-action="pitch-reset">Reset</button>
+                <label>
+                  Channel gain
+                  <input type="range" class="volume" min="0" max="1" step="0.01" value="0.8" />
+                </label>
+              </div>
+              <div class="eq">
+                <label>
+                  Low EQ
+                  <input type="range" class="eq-low" min="-18" max="18" step="0.5" value="0" />
+                </label>
+                <label>
+                  High EQ
+                  <input type="range" class="eq-high" min="-18" max="18" step="0.5" value="0" />
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="deck" id="deckB" data-label="B">
+            <header class="deck-header">
+              <div>
+                <p class="deck-label">Deck B</p>
+                <h2 class="track-title">No track loaded</h2>
+                <p class="track-meta">
+                  <span class="time-current">0:00</span>
+                  <span>/</span>
+                  <span class="time-total">0:00</span>
+                  <span class="bpm-readout">BPM —</span>
+                </p>
+              </div>
+              <label class="file-chip">
+                <input class="track-loader" type="file" accept="audio/*" />
+                Load track
+              </label>
+            </header>
+            <canvas class="waveform" width="640" height="140"></canvas>
+            <audio preload="metadata"></audio>
+            <div class="deck-controls">
+              <div class="transport">
+                <button class="outline" data-action="play">Play / Pause</button>
+                <button class="ghost" data-action="stop">Stop</button>
+                <button class="ghost" data-action="set-cue">Set Cue</button>
+                <button class="ghost" data-action="jump-cue">Jump to Cue</button>
+                <button class="ghost" data-action="sync">Sync</button>
+              </div>
+              <div class="looping">
+                <label>
+                  Loop length (s)
+                  <input type="number" class="loop-length" min="1" max="32" step="0.5" value="4" />
+                </label>
+                <button class="outline" data-action="loop-toggle">Loop</button>
+                <button class="ghost" data-action="loop-exit">Exit Loop</button>
+              </div>
+              <div class="sliders">
+                <label>
+                  Pitch ±8%
+                  <input type="range" class="pitch" min="-8" max="8" step="0.1" value="0" />
+                </label>
+                <button class="ghost" data-action="pitch-reset">Reset</button>
+                <label>
+                  Channel gain
+                  <input type="range" class="volume" min="0" max="1" step="0.01" value="0.8" />
+                </label>
+              </div>
+              <div class="eq">
+                <label>
+                  Low EQ
+                  <input type="range" class="eq-low" min="-18" max="18" step="0.5" value="0" />
+                </label>
+                <label>
+                  High EQ
+                  <input type="range" class="eq-high" min="-18" max="18" step="0.5" value="0" />
+                </label>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="mixer-panel">
+          <div class="crossfader">
+            <label for="crossfader">Crossfader</label>
+            <input type="range" id="crossfader" min="0" max="1" step="0.01" value="0.5" />
+          </div>
+          <div class="master">
+            <label for="masterVolume">Master gain</label>
+            <input type="range" id="masterVolume" min="0" max="1" step="0.01" value="0.8" />
+            <button class="ghost" id="panicButton">Panic (silence)</button>
+          </div>
+          <div class="midi-hint">
+            Works with mouse/keyboard; MIDI learn not included in this demo build.
+          </div>
+        </section>
+
+        <section class="browser-panel">
+          <div class="browser-header">
+            <div>
+              <h3>Track browser</h3>
+              <p>Load multiple audio files, then send them to a deck.</p>
+            </div>
+            <label class="file-chip">
+              <input type="file" id="libraryLoader" accept="audio/*" multiple />
+              Add files
+            </label>
+          </div>
+          <input type="search" id="librarySearch" placeholder="Search by name" />
+          <ul class="library-list" id="libraryList"></ul>
+        </section>
+      </main>
+    </div>
+
+    <template id="libraryRowTemplate">
+      <li class="library-row">
+        <div class="track-info">
+          <p class="track-name"></p>
+          <p class="track-detail"></p>
+        </div>
+        <div class="row-actions">
+          <button data-target="deckA">To Deck A</button>
+          <button data-target="deckB">To Deck B</button>
+        </div>
+      </li>
+    </template>
+
+    <div class="engine-overlay" id="engineOverlay">
+      <p>Click “Enable Audio Engine” to unlock playback. Browsers require a user gesture before audio can start.</p>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
